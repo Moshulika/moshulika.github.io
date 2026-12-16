@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" type="image/x-icon" href="../favicon.ico">
+    <script src="https://kit.fontawesome.com/ef590a2fdb.js" crossorigin="anonymous"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-KK94CHFLLe+nY2dmCWGMq91rCGa5gtU4mk92HdvYe+M/SXH301p5ILy+dN9+nJOZ" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <link rel="stylesheet" href="css/index.css">
+    <link rel="stylesheet" href="css/contact.css">
+    <link rel="stylesheet" href="css/library.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/default.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <link rel="stylesheet" href="css/dracula.css">
+
+    <title>Library - Unit Testing Paradigms</title>
+
+    <style>
+
+        body {
+            background-image: url('assets/blurry_background.png');
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            background-size: cover;
+        }
+
+    </style>
+
+    <style>
+        .card {
+            color: white;
+            margin-bottom: 1.5rem;
+            background-color: #282a36;
+            border-radius: 10px;
+        }
+
+        .card-title {
+            font-weight: bold;
+        }
+
+        .important {
+            color: #d63384;
+            font-weight: bold;
+        }
+
+        ul {
+            margin: 0;
+            padding-left: 1.2rem;
+        }
+    </style>
+
+    <style>
+        body {
+            padding-top: 20px;
+            padding-bottom: 20px;
+        }
+
+        .content-card {
+            background-color: rgba(255, 255, 255, 0.5);
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 25px;
+            margin-bottom: 30px;
+            transition: 0.3s;
+        }
+
+        .content-card:hover {
+            background-color: rgba(255, 255, 255, 1);
+        }
+
+
+        .section-title {
+            border-bottom: 2px solid black;
+            padding-bottom: 8px;
+            margin-bottom: 20px;
+            color: black;
+        }
+
+        .code-example {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-left: 4px solid #0d6efd;
+            margin-bottom: 20px;
+            border-radius: 4px;
+        }
+
+        .note {
+            background-color: #fff3cd;
+            padding: 15px;
+            border-left: 4px solid #ffc107;
+            margin-bottom: 20px;
+            border-radius: 4px;
+        }
+
+        .feature-list {
+            margin-bottom: 20px;
+        }
+
+        .feature-list li {
+            margin-bottom: 8px;
+        }
+
+        .comparison-table {
+            margin-bottom: 30px;
+        }
+
+        .workflow-diagram {
+            width: 100%;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<nav class="navbar sticky-top">
+
+    <div class="container-fluid">
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar"
+                aria-controls="offcanvasNavbar" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="offcanvas offcanvas-start" tabindex="-1" id="offcanvasNavbar"
+             aria-labelledby="offcanvasNavbarLabel">
+
+            <div class="offcanvas-header">
+                <h5 class="offcanvas-title" id="offcanvasNavbarLabel"><strong>Menu</strong></h5>
+                <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+            </div>
+
+            <div class="offcanvas-body">
+                <ul class="navbar-nav justify-content-end flex-grow-1 pe-3">
+                    <li class="nav-item">
+                        <a class="nav-link" aria-current="page" href="https://moshulika.github.io/library.html"><i
+                                class="fa-solid fa-house"></i> <strong>Home</strong></a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="https://moshulika.github.io/contact"><i class="fa-solid fa-phone"></i>
+                            <strong>Contact</strong></a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="https://moshulika.github.io/skills.html"><i
+                                class="fa-solid fa-gears"></i> <strong>Skills</strong></a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="https://moshulika.github.io/portofoliu.html"><i
+                                class="fa-solid fa-book"></i> <strong>Portfolio</strong></a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link active" href="https://moshulika.github.io/library.html"><i
+                                class="fa-solid fa-code"></i> <strong>Library</strong></a>
+                    </li>
+
+                </ul>
+
+
+            </div>
+
+            <div id="offcanvas-logos">
+
+                <a href="http://mc.b-zone.ro/p/discord" target="_blank"><i class="fa-brands fa-discord"></i></a>
+                <a href="https://github.com/Moshulika" target="_blank"><i class="fa-brands fa-github"></i></a>
+                <a href="mailto:edwardnanescu@gmail.com"><i class="fa-solid fa-envelope"></i></a>
+
+
+            </div>
+
+        </div>
+    </div>
+</nav>
+
+<div class="container">
+
+    <div class="row" id="socials-row">
+
+        <div class="col-xs-12 col-lg-6 animate__animated animate__fadeIn" id="picture2">
+
+            <img src="assets/eu.jpg">
+            <div id="text">
+
+                <h1>My simple library</h1>
+                <h4>..of useful code</h4>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+
+    <br>
+    <br>
+
+
+    <div class="container">
+
+        <div class="row">
+            <h1>Chapters</h1>
+        </div>
+
+        <div class="library-pills">
+            <a href="https://moshulika.github.io/library.html#design" class="library-pill">OOP Design Principles</a>
+            <a href="https://moshulika.github.io/library.html#concepts" class="library-pill">OOP Concepts</a>
+            <a href="https://moshulika.github.io/library.html#exceptions" class="library-pill">Exceptions</a>
+            <a href="multithreading.html#multithreading" class="library-pill">Multithreading</a>
+            <a href="multithreading.html#final" class="library-pill">Final Keyword</a>
+            <a href="strings.html#strings" class="library-pill">Strings</a>
+            <a href="strings.html#regex" class="library-pill">Regex</a>
+            <a href="files.html#io" class="library-pill">I/O</a>
+            <a href="files.html#files" class="library-pill">Files</a>
+            <a href="https://moshulika.github.io/library.html#lambda" class="library-pill">Lambda</a>
+            <a href="jdbc.html" class="library-pill">JDBC</a>
+            <a href="networking.html#networking" class="library-pill">Networking</a>
+            <a href="networking.html#json" class="library-pill">JSON</a>
+            <a href="memory.html#memory" class="library-pill">Java Memory</a>
+            <a href="structures.html" class="library-pill">Java Data Structures</a>
+            <a href="mysql.html" class="library-pill">MySQL</a>
+            <a href="c.html" class="library-pill">C/C++</a>
+            <a href="junit.html" class="library-pill">Unit Testing</a>
+            <a href="linux.html" class="library-pill">Linux</a>
+            <a href="git.html" class="library-pill">Git</a>
+            <a href="maven.html" class="library-pill">Maven/Gradle</a>
+            <a href="rest-api.html" class="library-pill">REST-API</a>
+            <a href="python.html" class="library-pill">Python</a>
+            <a href="matlab.html" class="library-pill">Matlab</a>
+            <a href="assembly.html" class="library-pill">Assembly &amp; uC</a>
+            <a href="bits.html" class="library-pill">Java bit manipulation</a>
+            <a href="system-design.html" class="library-pill">System Design</a>
+            <a href="docker-kubernetes.html" class="library-pill">Docker &amp; Kubernetes</a>
+            <a href="unit-testing-paradigms.html" class="library-pill">Unit Testing Paradigms</a>
+        </div>
+
+        <div class="row category-title" id="unit-testing-paradigms">
+            <h1>Unit Testing Paradigms</h1>
+            <p class="lead">Language-agnostic concepts, patterns, and pseudocode for asserts, fixtures, annotations, and test doubles</p>
+        </div>
+
+        <div class="container">
+
+            <!-- 1. Core Structure & F.I.R.S.T. -->
+            <div class="content-card table-responsive">
+                <h2 class="section-title">1. Core Structure &amp; Principles</h2>
+
+                <ul class="feature-list">
+                    <li><strong>Unit of Behavior:</strong> A unit test verifies one observable behavior of a module, function, or class in isolation — not private implementation steps.</li>
+                    <li><strong>AAA (Arrange – Act – Assert):</strong> Every test cleanly separates setup, execution, and verification (also expressed in BDD as <strong>Given – When – Then</strong>).</li>
+                </ul>
+
+                <div class="code-example">
+                    <pre><code class="language-plaintext">TEST "applies percentage discount to cart total":
+    // Arrange (Given)
+    cart = new Cart()
+    cart.add(item = "Book", price = 100)
+
+    // Act (When)
+    total = cart.checkout(discountPercent = 20)
+
+    // Assert (Then)
+    assertEqual(expected = 80, actual = total)</code></pre>
+                </div>
+
+                <table class="command-table table table-light">
+                    <tr>
+                        <th>Principle</th>
+                        <th>Meaning</th>
+                        <th>Why It Matters</th>
+                    </tr>
+                    <tr>
+                        <td><strong>F</strong>ast</td>
+                        <td>Milliseconds per test; no real network, disk, or sleeps</td>
+                        <td>Developers run the suite on every save</td>
+                    </tr>
+                    <tr>
+                        <td><strong>I</strong>solated</td>
+                        <td>Tests do not share mutable state or depend on run order</td>
+                        <td>Any single test can run alone or in parallel</td>
+                    </tr>
+                    <tr>
+                        <td><strong>R</strong>epeatable</td>
+                        <td>Same result on every machine, OS, and time of day</td>
+                        <td>No flakiness from clock, randomness, or external APIs</td>
+                    </tr>
+                    <tr>
+                        <td><strong>S</strong>elf-Validating</td>
+                        <td>Pass/fail automatically via assertions (no manual inspection)</td>
+                        <td>CI/CD can gate merges reliably</td>
+                    </tr>
+                    <tr>
+                        <td><strong>T</strong>imely</td>
+                        <td>Written alongside (or before, in TDD) production code</td>
+                        <td>Drives clean, decoupled interfaces</td>
+                    </tr>
+                </table>
+            </div>
+
+            <!-- 2. Assertions -->
+            <div class="content-card table-responsive">
+                <h2 class="section-title">2. Assertions</h2>
+
+                <table class="command-table table table-light">
+                    <tr>
+                        <th>Assertion Kind</th>
+                        <th>Pseudocode Pattern</th>
+                        <th>When to Use</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Equality / Inequality</strong></td>
+                        <td><code>assertEqual(expected, actual)</code><br><code>assertNotEqual(unexpected, actual)</code></td>
+                        <td>Comparing returned values or object state by value</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Truthiness / Nullness</strong></td>
+                        <td><code>assertTrue(cond)</code>, <code>assertNull(val)</code></td>
+                        <td>Booleans, optional/absent results</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Floating-Point Tolerance</strong></td>
+                        <td><code>assertApprox(expected, actual, epsilon = 0.001)</code></td>
+                        <td>Floating-point math where exact binary equality fails</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Collections</strong></td>
+                        <td><code>assertContains(list, item)</code><br><code>assertSameElements(expected, actual)</code></td>
+                        <td>Checking membership, length, or order-independent equality</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Exceptions / Errors</strong></td>
+                        <td><code>err = assertThrows(ValidationError, fn)</code></td>
+                        <td>Verifying failure paths and error messages/codes</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Soft / Grouped</strong></td>
+                        <td><code>assertAll([ () =&gt; ..., () =&gt; ... ])</code></td>
+                        <td>Reporting all broken fields on one object in a single failure</td>
+                    </tr>
+                </table>
+
+                <div class="code-example">
+                    <pre><code class="language-plaintext">TEST "rejects negative withdrawal and keeps balance unchanged":
+    account = new Account(balance = 50)
+
+    error = assertThrows(InvalidAmountError, () => account.withdraw(-10))
+
+    assertContains(error.message, "positive")
+    assertEqual(50, account.balance)</code></pre>
+                </div>
+
+                <div class="note">
+                    <h4>Rule of Thumb:</h4>
+                    <p>Put <strong>expected</strong> and <strong>actual</strong> in consistent argument order and assert one logical behavior per test. If a test fails, the failure message should tell you what broke without reading the test body.</p>
+                </div>
+            </div>
+
+            <!-- 3. Fixtures & Lifecycle Hooks -->
+            <div class="content-card table-responsive">
+                <h2 class="section-title">3. Fixtures &amp; Lifecycle Hooks</h2>
+
+                <ul class="feature-list">
+                    <li><strong>Test Fixture:</strong> A fixed, repeatable baseline state (objects, sample records, temp directory, or in-memory fake) needed for tests to execute.</li>
+                    <li><strong>Lifecycle Hooks vs. Helper Factories:</strong> Hooks deduplicate boilerplate setup/cleanup; factory builders keep each test readable and self-contained.</li>
+                </ul>
+
+                <table class="command-table table table-light">
+                    <tr>
+                        <th>Hook / Pattern</th>
+                        <th>Execution Timing</th>
+                        <th>Best Use Case</th>
+                    </tr>
+                    <tr>
+                        <td><code>beforeAll / suiteSetup</code></td>
+                        <td>Once before all tests in the file/suite</td>
+                        <td>Expensive immutable setup (compiled schema, container boot)</td>
+                    </tr>
+                    <tr>
+                        <td><code>beforeEach / setUp</code></td>
+                        <td>Freshly before every individual test</td>
+                        <td>Resetting clean objects, clearing in-memory fakes</td>
+                    </tr>
+                    <tr>
+                        <td><code>afterEach / tearDown</code></td>
+                        <td>After every test (even on failure)</td>
+                        <td>Releasing temp files, restoring env/clocks</td>
+                    </tr>
+                    <tr>
+                        <td><code>afterAll / suiteTeardown</code></td>
+                        <td>Once after all tests finish</td>
+                        <td>Closing shared pools or stopping suite-wide processes</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Builder / Factory Fixture</strong></td>
+                        <td>Called explicitly inside a test's Arrange block</td>
+                        <td>Customizing only the fields relevant to that test</td>
+                    </tr>
+                </table>
+
+                <div class="code-example">
+                    <pre><code class="language-plaintext">SUITE "OrderService":
+    repo = null
+    service = null
+
+    BEFORE_EACH:
+        repo = new InMemoryOrderRepo()        // fresh state per test
+        service = new OrderService(repo)
+
+    AFTER_EACH:
+        repo.clear()
+
+    // Builder fixture: sensible defaults, override only what the test cares about
+    FUNCTION makeOrder(status = "DRAFT", total = 100):
+        return new Order(id = "ord-1", status = status, total = total)
+
+    TEST "cancelling a draft order marks it cancelled":
+        order = makeOrder(status = "DRAFT")
+        repo.save(order)
+
+        service.cancel(order.id)
+
+        assertEqual("CANCELLED", repo.find(order.id).status)</code></pre>
+                </div>
+            </div>
+
+            <!-- 4. Annotations, Attributes & Parameterized Tests -->
+            <div class="content-card table-responsive">
+                <h2 class="section-title">4. Annotations, Attributes &amp; Parameterized Tests</h2>
+
+                <p>Most testing frameworks use declarative metadata (annotations, decorators, or attributes) to tell the test runner how to discover, filter, parameterize, or constrain tests.</p>
+
+                <table class="command-table table table-light">
+                    <tr>
+                        <th>Concept</th>
+                        <th>Typical Syntax</th>
+                        <th>Purpose</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Test Marker</strong></td>
+                        <td><code>@Test</code> / <code>test(...)</code></td>
+                        <td>Registers a function/method as an executable test case</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Parameterized / Table</strong></td>
+                        <td><code>@Parameterized(cases)</code></td>
+                        <td>Runs the same assertion logic across multiple input/output rows</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Skip / Ignore</strong></td>
+                        <td><code>@Skip(reason = "...")</code></td>
+                        <td>Temporarily disables a test with an explicit tracking reason</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Tag / Category</strong></td>
+                        <td><code>@Tag("unit")</code> / <code>@Tag("slow")</code></td>
+                        <td>Groups tests so CI can run fast unit tests separately from slow ones</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Timeout</strong></td>
+                        <td><code>@Timeout(ms = 500)</code></td>
+                        <td>Fails runaway loops or hung async code automatically</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Display Name</strong></td>
+                        <td><code>@Name("returns 0 when empty")</code></td>
+                        <td>Produces human-readable test reports</td>
+                    </tr>
+                </table>
+
+                <div class="code-example">
+                    <pre><code class="language-plaintext">@Tag("unit")
+@Parameterized([
+    (age = 0,  expected = "child"),
+    (age = 17, expected = "child"),
+    (age = 18, expected = "adult"),
+    (age = 65, expected = "senior")
+])
+TEST "classifies age brackets at boundaries"(age, expected):
+    assertEqual(expected, classifyAge(age))
+
+@Skip(reason = "Pending tax-rule change in #412")
+TEST "applies regional VAT":
+    ...</code></pre>
+                </div>
+            </div>
+
+            <!-- 5. Test Doubles: Mocks, Stubs, Fakes, Spies & Dummies -->
+            <div class="content-card table-responsive">
+                <h2 class="section-title">5. Test Doubles (Dummies, Stubs, Fakes, Spies &amp; Mocks)</h2>
+
+                <p>When the unit under test depends on external collaborators (databases, HTTP clients, payment gateways, clocks), replace those collaborators with a <strong>test double</strong>.</p>
+
+                <table class="command-table table table-light">
+                    <tr>
+                        <th>Double Type</th>
+                        <th>What It Does</th>
+                        <th>Verification Style</th>
+                        <th>When to Use</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Dummy</strong></td>
+                        <td>Empty placeholder passed to satisfy a signature; never actually called</td>
+                        <td>None</td>
+                        <td>Required constructor/method arg irrelevant to the test</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Stub</strong></td>
+                        <td>Returns pre-programmed canned values or throws canned errors</td>
+                        <td><strong>State</strong> (check return value / output of unit)</td>
+                        <td>Simulating query dependencies (exchange rates, config, DB reads)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Fake</strong></td>
+                        <td>Working, simplified implementation (e.g., in-memory map instead of SQL DB)</td>
+                        <td><strong>State</strong> (query the fake or output)</td>
+                        <td>Repositories, caches, queues — reduces brittle mock setup</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Spy</strong></td>
+                        <td>Records every call and arguments received (optionally wraps real object)</td>
+                        <td><strong>Behavior</strong> (inspect call log after Act)</td>
+                        <td>Verifying an audit log, metric, or event was emitted</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Mock</strong></td>
+                        <td>Double configured with strict expectations on which methods/args must be called</td>
+                        <td><strong>Behavior</strong> (verify interaction occurred N times)</td>
+                        <td>Side-effect boundaries (sending email, charging payment API)</td>
+                    </tr>
+                </table>
+
+                <div class="code-example">
+                    <pre><code class="language-plaintext">// Stub vs. Fake vs. Mock in one scenario: CheckoutService(repo, pricingStub, emailMock)
+
+TEST "completes checkout and sends confirmation email":
+    // Arrange
+    orderRepo = new InMemoryOrderRepo()                 // Fake: behaves like a real store
+    pricingStub = stub(TaxService.rateFor -> 0.10)        // Stub: canned return value
+    emailMock = mock(EmailSender)                         // Mock: verify side-effect call
+
+    checkout = new CheckoutService(orderRepo, pricingStub, emailMock)
+
+    // Act
+    receipt = checkout.placeOrder(user = "ada@ex.com", amount = 100)
+
+    // Assert (State + Boundary Interaction)
+    assertEqual(110, receipt.total)                       // State check on output
+    assertTrue(orderRepo.exists(receipt.orderId))         // State check on Fake
+    verifyCalledOnce(emailMock.send, to = "ada@ex.com")   // Interaction check on Mock</code></pre>
+                </div>
+
+                <div class="note">
+                    <h4>State Verification vs. Over-Mocking:</h4>
+                    <p>Prefer <strong>Fakes and Stubs</strong> for queries and internal collaborators, and reserve <strong>Mocks/Spies</strong> for outward side-effect boundaries (emails, webhooks, payment calls). If refactoring internal method calls breaks your tests even though output stayed identical, your tests are over-mocked.</p>
+                </div>
+            </div>
+
+            <!-- 6. Determinism, Boundaries & Anti-Patterns -->
+            <div class="content-card table-responsive">
+                <h2 class="section-title">6. Determinism, Boundaries &amp; Common Anti-Patterns</h2>
+
+                <ul class="feature-list">
+                    <li><strong>Inject Non-Determinism:</strong> Wrap wall-clock time (<code>Clock.now()</code>), UUIDs, and random generators behind interfaces so tests stay 100% deterministic.</li>
+                    <li><strong>Test Boundaries &amp; Equivalence Classes:</strong> Test off-by-one edges (<code>0</code>, <code>min - 1</code>, <code>min</code>, <code>max</code>, <code>max + 1</code>, empty list, null/missing input) rather than redundant middle values.</li>
+                </ul>
+
+                <div class="code-example">
+                    <pre><code class="language-plaintext">TEST "expires token strictly after 15 minutes":
+    clock = new FakeClock(start = "2026-01-01T12:00:00Z")
+    tokens = new TokenService(clock, ttlMinutes = 15)
+
+    token = tokens.issue(userId = "u1")
+
+    clock.advanceMinutes(15)
+    assertTrue(tokens.isValid(token))      // boundary: still valid at 15:00
+
+    clock.advanceSeconds(1)
+    assertFalse(tokens.isValid(token))     // expired at 15:01</code></pre>
+                </div>
+
+                <table class="command-table table table-light">
+                    <tr>
+                        <th>Anti-Pattern</th>
+                        <th>Symptom</th>
+                        <th>Fix</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Testing Private Methods</strong></td>
+                        <td>Tests break on every internal refactor</td>
+                        <td>Test through the public API; extract a separate collaborator if complex</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Mocking What You Don't Own / Value Objects</strong></td>
+                        <td>Mocking lists, DTOs, or low-level library internals</td>
+                        <td>Use real value objects; wrap third-party SDKs behind thin adapters</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Sleep-Based Async Tests</strong></td>
+                        <td><code>sleep(500ms)</code> causes slow &amp; flaky CI</td>
+                        <td>Await futures/promises directly, use fake clocks, or inject callbacks</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Test Logic / Conditionals</strong></td>
+                        <td><code>if/for</code> loops computing expected results inside tests</td>
+                        <td>Use explicit expected literals or parameterized test cases</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Order-Dependent Suites</strong></td>
+                        <td>Test B passes only when Test A ran first</td>
+                        <td>Reset fixtures in <code>beforeEach</code> and randomize test execution order</td>
+                    </tr>
+                </table>
+            </div>
+
+        </div>
+
+
+    </div>
+
+
+    <footer class="container">
+
+        <hr id="before-footer">
+        <div class="row">
+
+            <div class="col footer-text">
+
+                <a href="../contact.html">Contact</a>
+
+
+            </div>
+
+            <div class="col footer-icons">
+
+                <a href="http://mc.b-zone.ro/p/discord" target="_blank"><i class="fa-brands fa-discord"></i></a>
+                <a href="https://github.com/Moshulika" target="_blank"><i class="fa-brands fa-github"></i></a>
+                <a href="mailto:edwardnanescu@gmail.com"><i class="fa-solid fa-envelope"></i></a>
+
+
+            </div>
+
+        </div>
+
+
+    </footer>
+
+</div>
+
+<style>
+    /* Scroll to top button styles */
+    .scroll-to-top {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        background-color: #0d6efd;
+        color: white;
+        border: none;
+        cursor: pointer;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        transition: all 0.3s ease;
+        z-index: 1000;
+    }
+
+    .scroll-to-top:hover {
+        background-color: #0b5ed7;
+        transform: translateY(-3px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    }
+
+    .scroll-to-top:active {
+        transform: translateY(0);
+    }
+
+    .scroll-to-top svg {
+        width: 24px;
+        height: 24px;
+        fill: currentColor;
+    }
+
+    .scroll-to-top.visible {
+        display: flex;
+    }
+</style>
+
+<button class="scroll-to-top" aria-label="Scroll to top">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+        <path d="M12 4l-8 8h5v8h6v-8h5z"/>
+    </svg>
+</button>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-ENjdO4Dr2bkBIFxQpeoTz1HIcje39Wm4jDKdf19U8gI4ddQ3GYNS7NTKfAdVQSZe"
+        crossorigin="anonymous"></script>
+<script>
+    hljs.highlightAll();
+</script>
+<script>
+    const scrollToTopButton = document.querySelector('.scroll-to-top');
+
+    window.addEventListener('scroll', () => {
+        if (window.pageYOffset > 300) {
+            scrollToTopButton.classList.add('visible');
+        } else {
+            scrollToTopButton.classList.remove('visible');
+        }
+    });
+
+    scrollToTopButton.addEventListener('click', () => {
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+        });
+    });
+</script>
+
+</body>
+</html>
