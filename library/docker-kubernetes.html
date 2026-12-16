@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="en">
+
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script src="https://kit.fontawesome.com/ef590a2fdb.js" crossorigin="anonymous"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-KK94CHFLLe+nY2dmCWGMq91rCGa5gtU4mk92HdvYe+M/SXH301p5ILy+dN9+nJOZ" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <link rel="stylesheet" href="css/index.css">
+    <link rel="stylesheet" href="css/contact.css">
+    <link rel="stylesheet" href="css/library.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/default.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/dockerfile.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/yaml.min.js"></script>
+    <link rel="stylesheet" href="css/dracula.css">
+
+    <title>Library - Docker &amp; Kubernetes</title>
+
+    <style>
+
+        body {
+            background-image: url('assets/blurry_background.png');
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            background-size: cover;
+        }
+
+    </style>
+
+    <style>
+        .card {
+            color: white;
+            margin-bottom: 1.5rem;
+            background-color: #282a36;
+            border-radius: 10px;
+        }
+
+        .card-title {
+            font-weight: bold;
+        }
+
+        .important {
+            color: #d63384;
+            font-weight: bold;
+        }
+
+        ul {
+            margin: 0;
+            padding-left: 1.2rem;
+        }
+    </style>
+
+    <style>
+        body {
+            padding-top: 20px;
+            padding-bottom: 20px;
+        }
+
+        .content-card {
+            background-color: rgba(255, 255, 255, 0.5);
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 25px;
+            margin-bottom: 30px;
+            transition: 0.3s;
+        }
+
+        .content-card:hover {
+            background-color: rgba(255, 255, 255, 1);
+        }
+
+
+        .section-title {
+            border-bottom: 2px solid black;
+            padding-bottom: 8px;
+            margin-bottom: 20px;
+            color: black;
+        }
+
+        .code-example {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-left: 4px solid #0d6efd;
+            margin-bottom: 20px;
+            border-radius: 4px;
+        }
+
+        .note {
+            background-color: #fff3cd;
+            padding: 15px;
+            border-left: 4px solid #ffc107;
+            margin-bottom: 20px;
+            border-radius: 4px;
+        }
+
+        .feature-list {
+            margin-bottom: 20px;
+        }
+
+        .feature-list li {
+            margin-bottom: 8px;
+        }
+
+        .comparison-table {
+            margin-bottom: 30px;
+        }
+
+        .workflow-diagram {
+            width: 100%;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<nav class="navbar sticky-top">
+
+    <div class="container-fluid">
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar"
+                aria-controls="offcanvasNavbar" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="offcanvas offcanvas-start" tabindex="-1" id="offcanvasNavbar"
+             aria-labelledby="offcanvasNavbarLabel">
+
+            <div class="offcanvas-header">
+                <h5 class="offcanvas-title" id="offcanvasNavbarLabel"><strong>Menu</strong></h5>
+                <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+            </div>
+
+            <div class="offcanvas-body">
+                <ul class="navbar-nav justify-content-end flex-grow-1 pe-3">
+                    <li class="nav-item">
+                        <a class="nav-link" aria-current="page" href="https://moshulika.github.io/library.html"><i
+                                class="fa-solid fa-house"></i> <strong>Home</strong></a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="https://moshulika.github.io/contact"><i class="fa-solid fa-phone"></i>
+                            <strong>Contact</strong></a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="https://moshulika.github.io/skills.html"><i
+                                class="fa-solid fa-gears"></i> <strong>Skills</strong></a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="https://moshulika.github.io/portofoliu.html"><i
+                                class="fa-solid fa-book"></i> <strong>Portfolio</strong></a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link active" href="https://moshulika.github.io/library.html"><i
+                                class="fa-solid fa-code"></i> <strong>Library</strong></a>
+                    </li>
+
+                </ul>
+
+
+            </div>
+
+            <div id="offcanvas-logos">
+
+                <a href="http://mc.b-zone.ro/p/discord" target="_blank"><i class="fa-brands fa-discord"></i></a>
+                <a href="https://github.com/Moshulika" target="_blank"><i class="fa-brands fa-github"></i></a>
+                <a href="mailto:edwardnanescu@gmail.com"><i class="fa-solid fa-envelope"></i></a>
+
+
+            </div>
+
+        </div>
+    </div>
+</nav>
+
+<div class="container">
+
+    <div class="row" id="socials-row">
+
+        <div class="col-xs-12 col-lg-6 animate__animated animate__fadeIn" id="picture2">
+
+            <img src="assets/eu.jpg">
+            <div id="text">
+
+                <h1>My simple library</h1>
+                <h4>..of useful code</h4>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+
+    <br>
+    <br>
+
+
+    <div class="container">
+
+        <div class="row">
+            <h1>Chapters</h1>
+        </div>
+
+        <div class="library-pills">
+            <a href="https://moshulika.github.io/library.html#design" class="library-pill">OOP Design Principles</a>
+            <a href="https://moshulika.github.io/library.html#concepts" class="library-pill">OOP Concepts</a>
+            <a href="https://moshulika.github.io/library.html#exceptions" class="library-pill">Exceptions</a>
+            <a href="multithreading.html#multithreading" class="library-pill">Multithreading</a>
+            <a href="multithreading.html#final" class="library-pill">Final Keyword</a>
+            <a href="strings.html#strings" class="library-pill">Strings</a>
+            <a href="strings.html#regex" class="library-pill">Regex</a>
+            <a href="files.html#io" class="library-pill">I/O</a>
+            <a href="files.html#files" class="library-pill">Files</a>
+            <a href="https://moshulika.github.io/library.html#lambda" class="library-pill">Lambda</a>
+            <a href="jdbc.html" class="library-pill">JDBC</a>
+            <a href="networking.html#networking" class="library-pill">Networking</a>
+            <a href="networking.html#json" class="library-pill">JSON</a>
+            <a href="memory.html#memory" class="library-pill">Java Memory</a>
+            <a href="structures.html" class="library-pill">Java Data Structures</a>
+            <a href="mysql.html" class="library-pill">MySQL</a>
+            <a href="c.html" class="library-pill">C/C++</a>
+            <a href="junit.html" class="library-pill">Unit Testing</a>
+            <a href="linux.html" class="library-pill">Linux</a>
+            <a href="git.html" class="library-pill">Git</a>
+            <a href="maven.html" class="library-pill">Maven/Gradle</a>
+            <a href="rest-api.html" class="library-pill">REST-API</a>
+            <a href="python.html" class="library-pill">Python</a>
+            <a href="matlab.html" class="library-pill">Matlab</a>
+            <a href="assembly.html" class="library-pill">Assembly &amp; uC</a>
+            <a href="bits.html" class="library-pill">Java bit manipulation</a>
+            <a href="system-design.html" class="library-pill">System Design</a>
+            <a href="docker-kubernetes.html" class="library-pill">Docker &amp; Kubernetes</a>
+        </div>
+
+        <div class="row category-title" id="docker-kubernetes">
+            <h1>Docker &amp; Kubernetes Cheatsheet</h1>
+            <p class="lead">Practical reference for containerization, Dockerfiles, Docker Compose, Kubernetes workloads, and debugging</p>
+        </div>
+
+        <div class="container">
+
+            <!-- 1. Docker Fundamentals -->
+            <div class="content-card table-responsive">
+                <h2 class="section-title">1. Docker Fundamentals</h2>
+
+                <ul class="feature-list">
+                    <li><strong>Image vs. Container:</strong> An <strong>image</strong> is an immutable, layered read-only template; a <strong>container</strong> is a running instance of an image with a thin writable layer on top.</li>
+                    <li><strong>Isolation:</strong> Containers share the host Linux kernel and isolate processes via <strong>namespaces</strong> (PID, net, mnt, user) and resource limits via <strong>cgroups</strong> (CPU, memory).</li>
+                    <li><strong>Layer Caching:</strong> Every instruction in a Dockerfile creates a cached layer. Put rarely changing steps (dependencies) before frequently changing steps (app source code).</li>
+                </ul>
+
+                <table class="command-table table table-light">
+                    <tr>
+                        <th>Command</th>
+                        <th>Description</th>
+                        <th>Example</th>
+                    </tr>
+                    <tr>
+                        <td><code>docker build</code></td>
+                        <td>Build an image from a Dockerfile</td>
+                        <td><code>docker build -t myapp:1.0 .</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>docker run</code></td>
+                        <td>Create and start a container</td>
+                        <td><code>docker run -d --name api -p 8080:8080 myapp:1.0</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>docker ps</code></td>
+                        <td>List running containers (<code>-a</code> for all)</td>
+                        <td><code>docker ps -a</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>docker logs</code></td>
+                        <td>View or stream container logs</td>
+                        <td><code>docker logs -f --tail 100 api</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>docker exec</code></td>
+                        <td>Run an interactive command inside a running container</td>
+                        <td><code>docker exec -it api sh</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>docker stop / rm</code></td>
+                        <td>Gracefully stop (SIGTERM) and remove a container</td>
+                        <td><code>docker stop api &amp;&amp; docker rm api</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>docker images / rmi</code></td>
+                        <td>List or delete local images</td>
+                        <td><code>docker rmi myapp:1.0</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>docker system prune</code></td>
+                        <td>Clean up stopped containers, unused networks, and dangling images</td>
+                        <td><code>docker system prune -af --volumes</code></td>
+                    </tr>
+                </table>
+            </div>
+
+            <!-- 2. Dockerfile & Multi-Stage Builds -->
+            <div class="content-card table-responsive">
+                <h2 class="section-title">2. Dockerfile &amp; Multi-Stage Builds</h2>
+
+                <table class="command-table table table-light">
+                    <tr>
+                        <th>Instruction</th>
+                        <th>Purpose</th>
+                        <th>Key Note</th>
+                    </tr>
+                    <tr>
+                        <td><code>FROM</code></td>
+                        <td>Sets the base image</td>
+                        <td>Pin versions/digests; use slim/alpine/distroless for runtime</td>
+                    </tr>
+                    <tr>
+                        <td><code>WORKDIR</code></td>
+                        <td>Sets the working directory inside the container</td>
+                        <td>Creates the directory if missing; avoid raw <code>cd</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>COPY</code></td>
+                        <td>Copies local files/folders into the image</td>
+                        <td>Prefer over <code>ADD</code> unless extracting tarballs</td>
+                    </tr>
+                    <tr>
+                        <td><code>RUN</code></td>
+                        <td>Executes a command during image build</td>
+                        <td>Chain cleanup in the same <code>RUN</code> to shrink layers</td>
+                    </tr>
+                    <tr>
+                        <td><code>ENV / ARG</code></td>
+                        <td><code>ENV</code> persists at runtime; <code>ARG</code> is build-time only</td>
+                        <td>Never bake secrets into <code>ENV</code> or <code>ARG</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>USER</code></td>
+                        <td>Switches to a non-root user</td>
+                        <td>Essential security practice in production</td>
+                    </tr>
+                    <tr>
+                        <td><code>ENTRYPOINT / CMD</code></td>
+                        <td><code>ENTRYPOINT</code> sets the executable; <code>CMD</code> sets default args</td>
+                        <td>Always use exec form <code>["app", "--flag"]</code> so signals work</td>
+                    </tr>
+                </table>
+
+                <br>
+                <h4>Multi-Stage Build Example (Go / Node / Java pattern):</h4>
+                <div class="code-example">
+                    <pre><code class="language-dockerfile"># syntax=docker/dockerfile:1
+# Stage 1: Build dependencies &amp; binary
+FROM golang:1.23-alpine AS builder
+WORKDIR /src
+
+# Copy dependency manifests first for layer caching
+COPY go.mod go.sum ./
+RUN go mod download
+
+COPY . .
+RUN CGO_ENABLED=0 GOOS=linux go build -trimpath -ldflags="-s -w" -o /out/server ./cmd/server
+
+# Stage 2: Minimal non-root runtime image
+FROM gcr.io/distroless/static-debian12:nonroot
+WORKDIR /app
+COPY --from=builder /out/server /app/server
+
+EXPOSE 8080
+USER nonroot:nonroot
+ENTRYPOINT ["/app/server"]</code></pre>
+                </div>
+
+                <div class="note">
+                    <h4>Always include a <code>.dockerignore</code>:</h4>
+                    <p>Exclude <code>.git</code>, <code>node_modules</code>, <code>target/</code>, <code>.env</code>, and local build artifacts so builds stay fast and secrets never leak into the build context.</p>
+                </div>
+            </div>
+
+            <!-- 3. Docker Networking, Volumes & Compose -->
+            <div class="content-card table-responsive">
+                <h2 class="section-title">3. Networking, Volumes &amp; Docker Compose</h2>
+
+                <ul class="feature-list">
+                    <li><strong>User-Defined Bridge Network:</strong> Containers on the same custom bridge network resolve each other by service/container name via Docker's embedded DNS (<code>postgres:5432</code>).</li>
+                    <li><strong>Named Volumes vs. Bind Mounts:</strong> Use <strong>named volumes</strong> (<code>pgdata:/var/lib/postgresql/data</code>) for persistent DB state managed by Docker; use <strong>bind mounts</strong> (<code>./src:/app/src</code>) for local development hot-reload.</li>
+                </ul>
+
+                <h4>Example <code>compose.yml</code>:</h4>
+                <div class="code-example">
+                    <pre><code class="language-yaml">services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8080:8080"
+    environment:
+      DATABASE_URL: postgres://app:secret@db:5432/appdb?sslmode=disable
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: secret
+      POSTGRES_DB: appdb
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U app -d appdb"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+volumes:
+  pgdata:</code></pre>
+                </div>
+
+                <table class="command-table table table-light">
+                    <tr>
+                        <th>Compose Command</th>
+                        <th>Description</th>
+                    </tr>
+                    <tr>
+                        <td><code>docker compose up -d --build</code></td>
+                        <td>Build images and start all services in detached mode</td>
+                    </tr>
+                    <tr>
+                        <td><code>docker compose logs -f api</code></td>
+                        <td>Follow logs for a specific service</td>
+                    </tr>
+                    <tr>
+                        <td><code>docker compose ps</code></td>
+                        <td>Show running Compose services and health status</td>
+                    </tr>
+                    <tr>
+                        <td><code>docker compose down -v</code></td>
+                        <td>Stop and remove containers, networks, and named volumes</td>
+                    </tr>
+                </table>
+            </div>
+
+            <!-- 4. Kubernetes Architecture & Core Objects -->
+            <div class="content-card table-responsive">
+                <h2 class="section-title">4. Kubernetes Architecture &amp; Core Objects</h2>
+
+                <div class="note">
+                    <h4>Control Plane vs. Worker Nodes:</h4>
+                    <ul class="feature-list">
+                        <li><strong>Control Plane:</strong> <code>kube-apiserver</code> (single entry point for all requests), <code>etcd</code> (distributed KV store for cluster state), <code>kube-scheduler</code> (assigns Pods to nodes), and <code>kube-controller-manager</code> (reconciles desired vs. actual state).</li>
+                        <li><strong>Worker Nodes:</strong> <code>kubelet</code> (node agent managing Pods), <code>kube-proxy</code> (maintains Service network rules, or eBPF via Cilium), and a <strong>CRI runtime</strong> (containerd / CRI-O).</li>
+                    </ul>
+                </div>
+
+                <table class="command-table table table-light">
+                    <tr>
+                        <th>Object</th>
+                        <th>What It Does</th>
+                        <th>When to Use</th>
+                    </tr>
+                    <tr>
+                        <td><code>Pod</code></td>
+                        <td>Smallest deployable unit (1+ tightly coupled containers sharing network/IPC)</td>
+                        <td>Never manage bare Pods directly in prod; use a controller</td>
+                    </tr>
+                    <tr>
+                        <td><code>Deployment</code></td>
+                        <td>Manages ReplicaSets with rolling updates &amp; rollbacks</td>
+                        <td>Default for stateless apps, APIs, and web services</td>
+                    </tr>
+                    <tr>
+                        <td><code>StatefulSet</code></td>
+                        <td>Stable network IDs (<code>pod-0</code>, <code>pod-1</code>), ordered scaling, per-pod PVCs</td>
+                        <td>Databases, Kafka, distributed stateful workloads</td>
+                    </tr>
+                    <tr>
+                        <td><code>DaemonSet</code></td>
+                        <td>Runs one Pod copy on every (or matching) node</td>
+                        <td>Log collectors, metrics agents, CNI plugins</td>
+                    </tr>
+                    <tr>
+                        <td><code>Job / CronJob</code></td>
+                        <td>Runs a Pod to completion (once or on a cron schedule)</td>
+                        <td>Migrations, batch tasks, periodic cleanup</td>
+                    </tr>
+                    <tr>
+                        <td><code>Service</code></td>
+                        <td>Stable virtual IP &amp; DNS name load-balancing across matching Pods</td>
+                        <td><code>ClusterIP</code> (internal), <code>NodePort</code>, <code>LoadBalancer</code> (external)</td>
+                    </tr>
+                    <tr>
+                        <td><code>Ingress / Gateway</code></td>
+                        <td>HTTP/HTTPS L7 routing (host/path rules, TLS termination)</td>
+                        <td>Exposing multiple HTTP services behind one entry point</td>
+                    </tr>
+                    <tr>
+                        <td><code>ConfigMap / Secret</code></td>
+                        <td>Decoupled configuration and sensitive values injected as env/files</td>
+                        <td>Non-sensitive config in ConfigMap; creds in Secret (encrypted at rest)</td>
+                    </tr>
+                </table>
+            </div>
+
+            <!-- 5. Essential kubectl Commands -->
+            <div class="content-card table-responsive">
+                <h2 class="section-title">5. Essential <code>kubectl</code> Commands</h2>
+
+                <table class="command-table table table-light">
+                    <tr>
+                        <th>Command</th>
+                        <th>Description</th>
+                        <th>Example</th>
+                    </tr>
+                    <tr>
+                        <td><code>kubectl config</code></td>
+                        <td>View or switch kubeconfig contexts &amp; default namespace</td>
+                        <td><code>kubectl config use-context prod-cluster</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>kubectl get</code></td>
+                        <td>List resources (<code>-A</code> all namespaces, <code>-o wide/yaml</code>)</td>
+                        <td><code>kubectl get pods -n app -o wide</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>kubectl describe</code></td>
+                        <td>Show detailed state, conditions, and recent Events</td>
+                        <td><code>kubectl describe pod api-7d9f8c-x2k4p</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>kubectl logs</code></td>
+                        <td>Inspect container stdout/stderr (<code>-p</code> for crashed previous container)</td>
+                        <td><code>kubectl logs -f deploy/api --tail=200</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>kubectl exec</code></td>
+                        <td>Run a command or shell inside a Pod container</td>
+                        <td><code>kubectl exec -it deploy/api -- sh</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>kubectl port-forward</code></td>
+                        <td>Tunnel a local port to a Pod or Service for debugging</td>
+                        <td><code>kubectl port-forward svc/api 8080:80</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>kubectl apply / delete</code></td>
+                        <td>Declaratively create, update, or delete from manifests</td>
+                        <td><code>kubectl apply -f k8s/</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>kubectl rollout</code></td>
+                        <td>Monitor, pause, or undo Deployment rollouts</td>
+                        <td><code>kubectl rollout undo deploy/api</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>kubectl top</code></td>
+                        <td>View live CPU/memory usage (requires metrics-server)</td>
+                        <td><code>kubectl top pods -n app</code></td>
+                    </tr>
+                </table>
+            </div>
+
+            <!-- 6. Production Kubernetes Manifests -->
+            <div class="content-card table-responsive">
+                <h2 class="section-title">6. Production Kubernetes Manifests</h2>
+
+                <h4>Deployment + Service + Probes + Resource Limits:</h4>
+                <div class="code-example">
+                    <pre><code class="language-yaml">apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: api
+  labels:
+    app: api
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: api
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 0
+      maxSurge: 1
+  template:
+    metadata:
+      labels:
+        app: api
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: api
+          image: ghcr.io/org/api:1.4.2
+          ports:
+            - containerPort: 8080
+          envFrom:
+            - configMapRef:
+                name: api-config
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "500m"
+              memory: "512Mi"
+          readinessProbe:
+            httpGet:
+              path: /healthz/ready
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /healthz/live
+              port: 8080
+            initialDelaySeconds: 15
+            periodSeconds: 10
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: api
+spec:
+  type: ClusterIP
+  selector:
+    app: api
+  ports:
+    - port: 80
+      targetPort: 8080</code></pre>
+                </div>
+
+                <div class="note">
+                    <h4>Readiness vs. Liveness Probes:</h4>
+                    <ul class="feature-list">
+                        <li><strong>Readiness probe:</strong> Controls whether the Pod receives Service traffic. Fail this when dependencies (DB, warm-up) aren't ready.</li>
+                        <li><strong>Liveness probe:</strong> Restarts the container if it fails. Keep it simple (process deadlocked) and never check downstream DBs inside a liveness probe, or a DB blip will restart your whole fleet.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 7. Storage, Autoscaling & RBAC -->
+            <div class="content-card table-responsive">
+                <h2 class="section-title">7. Storage, Autoscaling &amp; Security</h2>
+
+                <ul class="feature-list">
+                    <li><strong>Persistent Storage Flow:</strong> A <code>StorageClass</code> dynamically provisions a <code>PersistentVolume</code> (PV) when a workload requests disk via a <code>PersistentVolumeClaim</code> (PVC).</li>
+                    <li><strong>HorizontalPodAutoscaler (HPA):</strong> Automatically scales Deployment/StatefulSet replicas based on CPU, memory, or custom metrics (requires <code>resources.requests</code> to be set).</li>
+                    <li><strong>RBAC &amp; Namespaces:</strong> Isolate environments/teams with <code>Namespace</code> + <code>NetworkPolicy</code> (default-deny ingress/egress) + least-privilege <code>Role</code> / <code>RoleBinding</code>.</li>
+                </ul>
+
+                <div class="code-example">
+                    <pre><code class="language-yaml">apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: api-hpa
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: api
+  minReplicas: 2
+  maxReplicas: 10
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          averageUtilization: 70</code></pre>
+                </div>
+            </div>
+
+            <!-- 8. Debugging & Best Practices -->
+            <div class="content-card table-responsive">
+                <h2 class="section-title">8. Debugging Pod Failures &amp; Best Practices</h2>
+
+                <table class="command-table table table-light">
+                    <tr>
+                        <th>Pod Status</th>
+                        <th>Common Cause</th>
+                        <th>First Command to Run</th>
+                    </tr>
+                    <tr>
+                        <td><code>Pending</code></td>
+                        <td>Insufficient node CPU/RAM, unbound PVC, or nodeSelector/taint mismatch</td>
+                        <td><code>kubectl describe pod &lt;name&gt;</code> (check Events)</td>
+                    </tr>
+                    <tr>
+                        <td><code>ImagePullBackOff</code></td>
+                        <td>Wrong image tag, private registry without <code>imagePullSecrets</code></td>
+                        <td><code>kubectl describe pod &lt;name&gt;</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>CrashLoopBackOff</code></td>
+                        <td>App crashes on startup, missing env var, or failing liveness probe</td>
+                        <td><code>kubectl logs &lt;name&gt; --previous</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>OOMKilled</code> (Exit 137)</td>
+                        <td>Container exceeded <code>resources.limits.memory</code></td>
+                        <td><code>kubectl describe pod &lt;name&gt;</code> + check memory limit</td>
+                    </tr>
+                    <tr>
+                        <td><code>Service unreachable</code></td>
+                        <td>Selector label mismatch or failing readiness probe</td>
+                        <td><code>kubectl get endpoints &lt;svc&gt;</code></td>
+                    </tr>
+                </table>
+
+                <br>
+
+                <div class="note">
+                    <h4>Production Checklist:</h4>
+                    <ul class="feature-list">
+                        <li>Pin base images and deploy by immutable tags or SHA-256 digests — never <code>:latest</code>.</li>
+                        <li>Always set memory requests = limits (or realistic bounds) and CPU requests (consider omitting CPU limits if latency-sensitive throttling hurts).</li>
+                        <li>Add a <code>PodDisruptionBudget</code> (PDB) and topology spread constraints across availability zones for critical services.</li>
+                        <li>Handle <code>SIGTERM</code> gracefully so in-flight HTTP requests finish before the Pod terminates.</li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+
+
+    </div>
+
+
+    <footer class="container">
+
+        <hr id="before-footer">
+        <div class="row">
+
+            <div class="col footer-text">
+
+                <a href="../contact.html">Contact</a>
+
+
+            </div>
+
+            <div class="col footer-icons">
+
+                <a href="http://mc.b-zone.ro/p/discord" target="_blank"><i class="fa-brands fa-discord"></i></a>
+                <a href="https://github.com/Moshulika" target="_blank"><i class="fa-brands fa-github"></i></a>
+                <a href="mailto:edwardnanescu@gmail.com"><i class="fa-solid fa-envelope"></i></a>
+
+
+            </div>
+
+        </div>
+
+
+    </footer>
+
+</div>
+
+<style>
+    /* Scroll to top button styles */
+    .scroll-to-top {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        background-color: #0d6efd;
+        color: white;
+        border: none;
+        cursor: pointer;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        transition: all 0.3s ease;
+        z-index: 1000;
+    }
+
+    .scroll-to-top:hover {
+        background-color: #0b5ed7;
+        transform: translateY(-3px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    }
+
+    .scroll-to-top:active {
+        transform: translateY(0);
+    }
+
+    .scroll-to-top svg {
+        width: 24px;
+        height: 24px;
+        fill: currentColor;
+    }
+
+    .scroll-to-top.visible {
+        display: flex;
+    }
+</style>
+
+<button class="scroll-to-top" aria-label="Scroll to top">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+        <path d="M12 4l-8 8h5v8h6v-8h5z"/>
+    </svg>
+</button>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-ENjdO4Dr2bkBIFxQpeoTz1HIcje39Wm4jDKdf19U8gI4ddQ3GYNS7NTKfAdVQSZe"
+        crossorigin="anonymous"></script>
+<script>
+    hljs.highlightAll();
+</script>
+<script>
+    const scrollToTopButton = document.querySelector('.scroll-to-top');
+
+    window.addEventListener('scroll', () => {
+        if (window.pageYOffset > 300) {
+            scrollToTopButton.classList.add('visible');
+        } else {
+            scrollToTopButton.classList.remove('visible');
+        }
+    });
+
+    scrollToTopButton.addEventListener('click', () => {
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+        });
+    });
+</script>
+
+</body>
+</html>
